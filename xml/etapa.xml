@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<etapa xmlns="http://www.uniovi.es"
-       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xsi:schemaLocation="http://www.uniovi.es etapa.xsd">
+<!DOCTYPE etapa SYSTEM "etapa.dtd">
+<etapa>
     
     <!-- Datos de la etapa -->
    <nombre>Cartagena - Lorca</nombre>

@@ -198,10 +198,12 @@
 
 	<xs:element name="punto">
 		<xs:complexType><xs:sequence>
+			<xs:element name="nombre_punto" type="xs:string" minOccurs="0"/>
 			<xs:element ref="distancia_salida" />
 			<xs:element ref="longitud_geo" />
 			<xs:element ref="latitud_geo" />
 			<xs:element ref="altitud" />
+			
 		</xs:sequence></xs:complexType>
 	</xs:element>
 

@@ -67,7 +67,7 @@
 
 
 
-    <puntos_anonimos>
+   <puntos_anonimos>
         <punto>
             <distancia_salida unidad="km">2.8</distancia_salida>
             <longitud_geo unidad="grados">-0.9520</longitud_geo>
@@ -87,6 +87,7 @@
             <altitud unidad="m">15.0</altitud>
         </punto>
         <punto>
+            <nombre_punto>Los Nietos</nombre_punto>
             <distancia_salida unidad="km">23.0</distancia_salida>
             <longitud_geo unidad="grados">-0.7989</longitud_geo>
             <latitud_geo unidad="grados">37.6321</latitud_geo>
@@ -98,15 +99,14 @@
             <latitud_geo unidad="grados">37.6513</latitud_geo>
             <altitud unidad="m">5.0</altitud>
         </punto>
-     
         <punto>
             <distancia_salida unidad="km">30.6</distancia_salida>
             <longitud_geo unidad="grados">-0.8299</longitud_geo>
             <latitud_geo unidad="grados">37.6878</latitud_geo>
             <altitud unidad="m">15.0</altitud>
         </punto>
-      
         <punto>
+            <nombre_punto>Los Alcázares</nombre_punto>
             <distancia_salida unidad="km">36.2</distancia_salida>
             <longitud_geo unidad="grados">-0.8491</longitud_geo>
             <latitud_geo unidad="grados">37.7402</latitud_geo>
@@ -119,6 +119,7 @@
             <altitud unidad="m">20.0</altitud>
         </punto>
         <punto>
+            <nombre_punto>Torre-Pacheco</nombre_punto>
             <distancia_salida unidad="km">48.5</distancia_salida>
             <longitud_geo unidad="grados">-0.9657</longitud_geo>
             <latitud_geo unidad="grados">37.7423</latitud_geo>
@@ -155,6 +156,7 @@
             <altitud unidad="m">110.0</altitud>
         </punto>
         <punto>
+            <nombre_punto>Fuente Álamo de Murcia</nombre_punto>
             <distancia_salida unidad="km">75.9</distancia_salida>
             <longitud_geo unidad="grados">-1.2169</longitud_geo>
             <latitud_geo unidad="grados">37.7327</latitud_geo>
@@ -196,8 +198,13 @@
             <latitud_geo unidad="grados">37.7301</latitud_geo>
             <altitud unidad="m">210.0</altitud>
         </punto>
-    
-    
+        <punto>
+            <nombre_punto>Totana</nombre_punto>
+            <distancia_salida unidad="km">110.3</distancia_salida>
+            <longitud_geo unidad="grados">-1.4945</longitud_geo>
+            <latitud_geo unidad="grados">37.7575</latitud_geo>
+            <altitud unidad="m">241.0</altitud>
+        </punto>
         <punto>
             <distancia_salida unidad="km">135.0</distancia_salida>
             <longitud_geo unidad="grados">-1.6305</longitud_geo>
