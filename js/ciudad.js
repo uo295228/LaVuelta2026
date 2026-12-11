@@ -42,7 +42,7 @@ class Ciudad {
         const tipo = "&mode=xml";
         const unidades = "&units=metric";
         const idioma = "&lang=es";
-        const url = `https://api.openweathermap.org/data/2.5/weather?q=${this.nombre}${tipo}${unidades}${idioma}&APPID=${apikey}`;
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${this.nombre},ES${tipo}${unidades}${idioma}&APPID=${apikey}`;
 
         $.ajax({
             dataType: "xml",

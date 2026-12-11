@@ -15,7 +15,7 @@ class Carrusel {
         
         $.getJSON(flickrAPI, {
             tags: this.busqueda,
-            tagmode: "any",
+            tagmode: "all",
             format: "json"
         })
         .done((datos) => {
@@ -88,5 +88,5 @@ class Carrusel {
 }
 
 
-const carrusel = new Carrusel("vuelta ciclista espana,cycling");
+const carrusel = new Carrusel("lavuelta,ciclismo");
 carrusel.getFotografias();

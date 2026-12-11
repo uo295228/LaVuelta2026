@@ -36,36 +36,33 @@ class Noticias {
         const $tituloSeccion = $("<h3></h3>").text("Noticias");
         $seccionNoticias.append($tituloSeccion);
 
-        if (datos && datos.data && datos.data.length > 0) {
-            datos.data.forEach(item => {
-                const $articulo = $("<article></article>");
-                
-                // Titular de la noticia
-                const $titular = $("<h4></h4>").text(item.title);
-                
-                // Entradilla (usamos description o snippet si description viene vacío)
-                const textoEntradilla = item.description || item.snippet || "Sin descripción disponible.";
-                const $entradilla = $("<p></p>").text(textoEntradilla);
-                
-                // Enlace a la fuente de la noticia
-                const $parrafoEnlace = $("<p></p>");
-                const $enlace = $("<a></a>")
-                    .attr({
-                        href: item.url,
-                        target: "_blank",
-                        rel: "noopener noreferrer"
-                    })
-                    .text(`Leer más en ${item.source || "la fuente original"}`);
-                
-                $parrafoEnlace.append($enlace);
+     if (datos && datos.data && datos.data.length > 0) {
+    datos.data.forEach(item => {
+        // Titular de la noticia directamente en la sección
+        const $titular = $("<h4></h4>").text(item.title);
+        
+        // Entradilla
+        const textoEntradilla = item.description || item.snippet || "Sin descripción disponible.";
+        const $entradilla = $("<p></p>").text(textoEntradilla);
+        
+        // Enlace a la fuente de la noticia
+        const $parrafoEnlace = $("<p></p>");
+        const $enlace = $("<a></a>")
+            .attr({
+                href: item.url,
+                target: "_blank",
+                rel: "noopener noreferrer"
+            })
+            .text(`Leer más en ${item.source || "la fuente original"}`);
+        
+        $parrafoEnlace.append($enlace);
 
-                // Añadimos los elementos al artículo y el artículo a la sección
-                $articulo.append($titular);
-                $articulo.append($entradilla);
-                $articulo.append($parrafoEnlace);
-                $seccionNoticias.append($articulo);
-            });
-        } else {
+        // Añadimos directamente a la sección (sin <article>)
+        $seccionNoticias.append($titular);
+        $seccionNoticias.append($entradilla);
+        $seccionNoticias.append($parrafoEnlace);
+    });
+} else {
             $seccionNoticias.append($("<p></p>").text("No se han encontrado noticias recientes."));
         }
 

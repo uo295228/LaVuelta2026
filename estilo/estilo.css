@@ -90,25 +90,22 @@ header > button {
     cursor: pointer;
 }
 
-/* P6 - Tarea 2.5: Estilo para la lista ordenada de las migas de navegación */
-/* Especificidad: 003 */
-search + nav > ol {
+/* P6 - Tarea 2.5 y P11: Estilo para la lista ordenada de las migas de navegación */
+/* Especificidad: 004 */
+div:has(search) + nav > ol {
     font-size: 0.85em;
     list-style: none;
     padding-left: 0;
 }
 
-
-
-/* Especificidad: 004 */
-search + nav > ol > li {
+/* Especificidad: 005 */
+div:has(search) + nav > ol > li {
     display: inline;
 }
 
-/* P6 - Tarea 2.5: Destacar en negrita el último elemento de las migas (documento actual) 
-.*/
-/* Especificidad: 014 */
-search + nav > ol > li:last-child {
+/* P6 - Tarea 2.5 y P11: Destacar en negrita el último elemento de las migas (documento actual) */
+/* Especificidad: 015 */
+div:has(search) + nav > ol > li:last-child {
     font-weight: bold;
 }
 

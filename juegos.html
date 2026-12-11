@@ -32,17 +32,23 @@
         <a href="equipo.html" title="Información sobre el equipo ciclista">Equipo</a>
         <a href="etapa.html" title="Datos técnicos y recorrido de la etapa">Etapa</a>
         <a href="meteorologia.html" title="Información meteorológica de la carrera">Meteorología</a>
-        <a href="clasificaciones.html" title="Tablas de clasificaciones oficiales">Clasificaciones</a>
+        <a href="clasificaciones.php" title="Tablas de clasificaciones oficiales">Clasificaciones</a>
         <a href="juegos.html" title="Juego de preguntas interactivo sobre la etapa" aria-current="page">Juegos</a>
         <a href="ayuda.html" title="Documentación de ayuda y navegación">Ayuda</a>
     </nav>
-</header>
-   <search aria-label="Buscador">
-    <label for="busqueda">
-        <img src="multimedia/buscador.png" alt="icono lupa"/>
-    </label>
-    <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..."/>
-</search>
+    </header>
+<div>
+    <search aria-label="Buscador">
+        <label for="busqueda">
+            <img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" />
+        </label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
+    </search>
+    <a href="php/admin.php" title="Zona privada de administración">
+        <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
+        Admin
+    </a>
+</div>
 <nav aria-label="migas">
     <ol>
         <li><a href="index.html" title="Volver al inicio">Inicio</a></li>
@@ -153,23 +159,23 @@
                     <legend>Hitos presentes en la etapa:</legend>
                   
                     <p>
-                        <input id="hito-puerto" type="radio" name="hitos" value="puerto" />
+                        <input id="hito-puerto" type="checkbox" name="hitos" value="puerto">
                         <label for="hito-puerto">Puerto de montaña</label>
                     </p>
                     <p>
-                        <input id="hito-especial" type="radio" name="hitos" value="especial" />
+                        <input id="hito-especial" type="checkbox" name="hitos" value="especial">
                         <label for="hito-especial">Puerto categoría especial</label>
                     </p>
                     <p>
-                        <input id="hito-sprint" type="radio" name="hitos" value="sprint" />
+                        <input id="hito-sprint" type="checkbox" name="hitos" value="sprint">
                         <label for="hito-sprint">Sprint intermedio</label>
                     </p>
                     <p>
-                        <input id="hito-bonif" type="radio" name="hitos" value="bonificado" />
+                        <input id="hito-bonif" type="checkbox" name="hitos" value="bonificado">
                         <label for="hito-bonif">Sprint bonificado</label>
                     </p>
                     <p>
-                        <input id="hito-ninguno" type="radio" name="hitos" value="ninguno" />
+                        <input id="hito-ninguno" type="checkbox" name="hitos" value="ninguno">
                         <label for="hito-ninguno">Sin hitos</label>
                     </p>
                 </fieldset>

@@ -63,11 +63,13 @@ class CargadorKML {
     insertarCapaKML() {
         if (!this.salida || this.puntos_kml.length === 0) return;
 
+      const $seccionMapa = $("<section></section>");
         const $h3Mapa = $("<h3></h3>").text("Mapa dinámico");
         const $divMapa = $("<div></div>");
 
-        $("main").append($h3Mapa);
-        $("main").append($divMapa);
+        $seccionMapa.append($h3Mapa);
+        $seccionMapa.append($divMapa);
+        $("main").append($seccionMapa);
 
         // Inicializar mapa centrado en la salida
         const mapa = L.map($divMapa[0]).setView(this.salida, 10);

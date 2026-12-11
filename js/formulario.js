@@ -65,11 +65,13 @@ class Formulario {
             this.puntuacion++;
         }
         
-        // Pregunta 5: Hitos presentes
-        const respHitos = form.querySelector('input[name="hitos"]:checked');
-        if (respHitos && respHitos.value === "puerto") {
+       const hitosCorrectos = ["puerto","sprint"];
+        const hitosMarcados = Array.from(form.querySelectorAll('input[name="hitos"]:checked')).map(h => h.value);
+        if (hitosMarcados.length === hitosCorrectos.length &&
+            hitosCorrectos.every(h => hitosMarcados.includes(h))) {
             this.puntuacion++;
         }
+        
         
         // Pregunta 6: Longitud de la etapa
         const respLongitud = form.querySelector('input[name="longitud-etapa"]');

@@ -4,10 +4,11 @@
 /* ***************************************/
 /*    DATOS ESTUDIANTE                   */
 /* --------------------------------------*/
-/*  Nombre y Apellidos:                  */
-/*  Correo electrónico (uniovi):         */
-/*  Grupo de laboratorio:                */
+/*  Nombre y Apellidos: Lucas Ley Berbén */
+/*  Correo electrónico (uniovi): UO295228@uniovi.es */
+/*  Grupo de laboratorio: 3              */
 /* ***************************************/
+
 /* Tarea 3.2 y 3.3: Convertir la sección de datos personales en contenedor flexible */
 /* Especificidad: 002 */
 section:has(picture) {
@@ -32,13 +33,16 @@ section:has(picture) picture {
 section:has(picture) ul {
     order: 2;
     margin-left: 2em;
+    list-style: none;
 }
+
 /* Tarea 4.1: Convertir la sección multimedia en un contenedor flexible en columna */
 /* Especificidad: 002 */
 section:has(video) {
     display: flex;
-    flex-direction: column; /*coloca todos los hijos en una columna*/
+    flex-direction: column;
     align-items: flex-start;
+    gap:1em;
 }
 
 /* Tarea 4.1: Asegurar que el título h3 multimedia mantenga su presentación */
@@ -49,20 +53,18 @@ section:has(video) h3 {
 
 /* Tarea 5.2 y 5.3: Convertir la sección de alineación en un contenedor Grid */
 /* Especificidad: 003 */
-section:has(article + article) { 
-    display: grid; /*convierte la section en una cuadricula */
-    grid-template-columns: repeat(4, 1fr); /*crea 4 columnas de igual tamaño */
+section:has(article + article) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     justify-items: center;
     align-items: center;
-    gap: 1em; /*separacion un iniforme entre elementos*/
+    gap: 1em;
 }
 
 /* Tarea 5.5: El título h3 ocupa toda la primera fila completa (de la línea 1 a la -1) */
 /* Especificidad: 004 */
 section:has(article + article) h3 {
-    grid-column: 1 / -1; /*Hace que el título <h3> comience en la línea vertical número 1 y 
-    llegue hasta el final de la cuadrícula (línea -1), ocupando así toda la primera fila completa
-     y permitiendo que las fichas de los corredores se repartan correctamente en las 4 columnas y 2 filas debajo de él.*/
+    grid-column: 1 / -1;
 }
 
 
@@ -75,7 +77,7 @@ body {
     display: grid;
     grid-template-areas: 
         "cabecera"
-        "buscador"
+        "herramientas"
         "migas"
         "contenido"
         "pie";
@@ -91,8 +93,8 @@ header {
     padding: 0 1em;
 }
 
-/* Especificidad: 002 */
-search + nav {
+/* Especificidad: 003 */
+div:has(search) + nav {
     grid-area: migas;
 }
 
@@ -100,7 +102,6 @@ search + nav {
 main {
     grid-area: contenido;
 }
-
 
 /* Tarea 7.5 y 7.6: Convertir el pie de página en contenedor flexible en columna y centrado */
 /* Especificidad: 001 */
@@ -112,22 +113,28 @@ footer {
     justify-content: center;
     padding: 1em;
 }
+
 /* Especificidad: 002 */
 header nav {
-     display: flex;
-     gap: 0.5em;
-
+    display: flex;
+    gap: 0.5em;
 }
 
+/* P11 - Tarea 4: Área de herramientas (Buscador + Admin) */
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    justify-self: end;
+    margin: 0.5em 1em;
+}
 
-/* Estilos para el contenedor del buscador */
 /* Especificidad: 001 */
 search {
-    grid-area: buscador;
-    justify-self: end; /* Lo pega a la derecha de la pantalla */
-    padding: 0.5em; /* Separación interna */
-    margin: 0.5em 1em; /* Separación con cabecera, migas y borde derecho */
-     border: 0.1em solid ; /* Grosor y color del borde */
+    border: 0.1em solid;
+    padding: 0.5em;
     display: flex;
     align-items: center;
     gap: 0.5em;
@@ -139,7 +146,7 @@ header > button {
 }
 
 /* Especificidad: 001, 002 */
-video, picture img {
+video, section img {
     max-width: 100%;
     height: auto;
 }
@@ -147,39 +154,34 @@ video, picture img {
 /* Especificidad: 001 */
 audio {
     width: 100%;
-    max-width: 600px;
+    max-width: 37.5em;
 }
+
 /* P10 Ej 5 - Tarea 7: Visualización del mapa dinámico */
-/* Especificidad: 002 */
-main > div {
+/* Especificidad: 003 */
+main > section > div {
     width: 80%;
-    height:28em;
+    height: 28em;
     margin: 1em auto;
 }
 
-
-
 /* Tarea 9.1: Media query para tabletas (ancho máximo de 1024px) */
 @media screen and (max-width: 1024px) {
-    /* La cuadrícula del equipo pasa a 2 columnas */
     /* Especificidad: 003 */
-      /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
     section:has(article + article) {
+        /* ADVERTENCIA: redefinición de la propiedad grid-template-columns con valor original repeat(4, 1fr) */
         grid-template-columns: repeat(2, 1fr);
     }
     
-    /* La cabecera muestra sus elementos en columna */
-    /* Especificidad: 001 */
- 
-    header {
+ /* La cabecera y las herramientas muestran sus elementos en columna */
+    /* Especificidad: 001, 002 */
+    header, div:has(search) {
         flex-direction: column;
     }
-
     /* Opciones del menú de navegación distribuidas homogéneamente */
     /* Especificidad: 002 */
     header nav {
-        
-        justify-content: space-around; /* Distribuye el espacio disponible */
+        justify-content: space-around;
         width: 100%;
         padding-top: 0.5em;
     }
@@ -187,27 +189,24 @@ main > div {
 
 /* Tarea 9.2: Media query para dispositivos móviles (ancho máximo de 768px) */
 @media screen and (max-width: 768px) {
-  
-    section:has(article + article) {
     /* La cuadrícula del equipo pasa a 1 sola columna */
-    /* ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
     /* Especificidad: 003 */
+    section:has(article + article) {
+        /* ADVERTENCIA: redefinición de la propiedad grid-template-columns con valor original repeat(4, 1fr) */
         grid-template-columns: 1fr;
     }
 
-    /* Las migas de pan no deben visualizarse en dispositivos móviles */
-    
-    /* Especificidad: 002 */
-    search + nav {
+  /* Las migas de pan no deben visualizarse en dispositivos móviles */
+    /* Especificidad: 003 */
+    div:has(search) + nav {
         display: none;
     }
 
-    /* Opciones del menú de navegación principal en columna */
+    /* Opciones del menú de navegación principal ocultas por defecto */
     /* Especificidad: 002 */
-     /* ADVERTENCIA: redefinición de la propiedad display con valor original flex */
     header nav {
-     display: none;
-      
+        /* ADVERTENCIA: redefinición de la propiedad display con valor original flex */
+        display: none;
     }
 
     /* Mostramos el botón de hamburguesa */
@@ -218,9 +217,8 @@ main > div {
         margin-bottom: 1em;
         font-size: 1.5em;
     }
-    
 
-/* Especificidad: 012 */
+    /* Especificidad: 012 */
     header nav.abierto {
         display: flex;
         flex-direction: column;
@@ -229,22 +227,20 @@ main > div {
         gap: 1em;
         padding-bottom: 1em;
     }
+
     /* P10 - Tarea 8: Adaptabilidad del carrusel de imágenes en dispositivos móviles */
     /* Especificidad: 003 */
     article h2 + img {
         width: 100%;
         height: auto;
     }
+
     /* P10 Ej 5 - Tarea 8: Adaptabilidad del mapa dinámico en dispositivos móviles */
-    /* Especificidad: 002 */
-    main > div {
+    /* Especificidad: 003 */
+    main > section > div {
         /* ADVERTENCIA: redefinición de la propiedad width con valor original 80% */
         width: 100%;
         /* ADVERTENCIA: redefinición de la propiedad height con valor original 28em */
         height: 18em;
     }
 }
-
-
-
-
